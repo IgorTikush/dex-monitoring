@@ -1,0 +1,24 @@
+FROM node:18-alpine
+
+WORKDIR /app
+
+# Установка nodemon для hot reload
+RUN npm install -g nodemon
+
+# Копируем package files
+COPY package*.json ./
+
+# Устанавливаем все зависимости (включая dev)
+RUN npm install
+
+# Копируем конфигурацию TypeScript
+COPY tsconfig.json ./
+
+# Копируем исходный код
+COPY src/ ./src/
+
+# Открываем порт для отладки
+EXPOSE 9229
+
+# Команда для запуска с hot reload
+CMD ["nodemon", "--exec", "node --inspect=0.0.0.0:9229 -r ts-node/register", "src/index.ts"]
